@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소리의 여백 : 1,300℃ 이후의 시간 | 도예 사운드 전시 예매</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #111214;
+      --bg-card: #181a1d;
+      --bg-elevated: #22252a;
+      --text-main: #f2efe9;
+      --text-muted: #9c9890;
+      --accent-celadon: #8fa399;
+      --accent-clay: #b88b68;
+      --border-subtle: rgba(242, 239, 233, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 400;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(17, 18, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 0.3rem;
+      background: var(--bg-elevated);
+      padding: 0.25rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .lang-btn.active {
+      background: var(--text-main);
+      color: var(--bg-deep);
+      font-weight: 500;
+    }
+
+    /* Hero Section with Ripple Animation */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .ripple-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(143, 163, 153, 0.15);
+      animation: ripple 10s infinite ease-out;
+      pointer-events: none;
+    }
+
+    .ripple-bg:nth-child(2) {
+      animation-delay: 3.3s;
+    }
+
+    .ripple-bg:nth-child(3) {
+      animation-delay: 6.6s;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.3);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-celadon);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      margin-bottom: 2.5rem;
+      word-break: keep-all;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--text-main);
+      color: var(--bg-deep);
+      padding: 0.9rem 2.4rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: transform 0.25s, background 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-celadon);
+      color: var(--bg-deep);
+      transform: translateY(-2px);
+    }
+
+    /* Common Section Layout */
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+      border-left: 2px solid var(--accent-clay);
+      padding-left: 1.2rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-clay);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    /* Philosophy & Master Section */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .philosophy-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      word-break: keep-all;
+    }
+
+    .master-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      border-radius: 12px;
+    }
+
+    .master-badge {
+      font-size: 0.78rem;
+      color: var(--accent-celadon);
+      border: 1px solid rgba(143, 163, 153, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .master-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .master-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* 4 Sectors Grid */
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .sector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sector-card:hover {
+      border-color: var(--accent-celadon);
+      transform: translateY(-4px);
+    }
+
+    .sector-num {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.85rem;
+      color: var(--accent-clay);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .sector-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .sector-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+      margin-bottom: 1.2rem;
+    }
+
+    .sound-tag {
+      font-size: 0.78rem;
+      color: var(--accent-celadon);
+      background: rgba(143, 163, 153, 0.08);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Reservation Box */
+    .booking-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 0.7rem;
+      font-weight: 400;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+    }
+
+    .date-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.65rem 0.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    .date-btn span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .date-btn.selected {
+      background: var(--accent-celadon);
+      color: var(--bg-deep);
+      border-color: var(--accent-celadon);
+      font-weight: 500;
+    }
+
+    .date-btn.selected span {
+      color: var(--bg-deep);
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .time-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.6rem 0.4rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .time-btn.selected {
+      background: var(--text-main);
+      color: var(--bg-deep);
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-celadon);
+    }
+
+    .summary-panel {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .summary-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .summary-item span:first-child {
+      color: var(--text-muted);
+    }
+
+    .notice-box {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.9rem;
+      border-radius: 8px;
+      margin: 1.2rem 0;
+      line-height: 1.5;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-celadon);
+      max-width: 440px;
+      width: 100%;
+      padding: 2.2rem;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .ticket-code {
+      font-family: monospace;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      background: var(--bg-elevated);
+      padding: 0.7rem;
+      border-radius: 8px;
+      margin: 1.2rem 0;
+      color: var(--accent-celadon);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      .philosophy-grid, .booking-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .date-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .time-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" data-i18n="brand">소리의 여백</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#concept" data-i18n="navConcept">전시 철학</a>
+          <a href="#sectors" data-i18n="navSectors">4개의 공간</a>
+          <a href="#booking" data-i18n="navBooking">사전 예매</a>
+        </nav>
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('ko')">KO</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('ja')">JP</button>
+          <button class="lang-btn" onclick="setLang('zh')">CN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="ripple-bg"></div>
+    <div class="ripple-bg"></div>
+    <div class="ripple-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="heroTag">SENSORY CERAMIC SOUND EXHIBITION</span>
+      <h1 data-i18n="heroTitle">불이 꺼진 뒤, 비로소 단단해지는 시간</h1>
+      <p data-i18n="heroDesc">
+        1,300도의 가마 열기와 발물레의 숨결, 그리고 수면 위 백자가 건네는 청명한 위로.<br>
+        과열된 일상을 잠시 멈추고 감각을 정화하는 7일간의 뉴로웰니스 사운드 전시.
+      </p>
+      <a href="#booking" class="btn-primary" data-i18n="heroCta">관람 회차 예매하기</a>
+    </div>
+  </section>
+
+  <!-- Concept & Master Section -->
+  <section id="concept">
+    <div class="section-header">
+      <span class="section-label" data-i18n="conceptLabel">PHILOSOPHY & HERITAGE</span>
+      <h2 data-i18n="conceptTitle">식어가는 과정이 완성하는 도자기, 그리고 휴식</h2>
+    </div>
+    <div class="philosophy-grid">
+      <div class="philosophy-text">
+        <p data-i18n="conceptP1">
+          흙은 뜨거운 불길을 견디는 것만으로 도자기가 되지 않습니다. 가마의 불이 꺼지고 천천히 식어가는 '냉각의 시간'을 거쳐야만 비로소 단단한 기물로 완성됩니다.
+        </p>
+        <p data-i18n="conceptP2">
+          쉴 틈 없이 달려야만 가치 있다고 믿는 사회 속에서, 본 전시는 시각 중심의 감상을 넘어 도자기가 탄생하는 소리와 물의 파동을 통해 당신의 신경계에 온전한 '식어가는 여백'을 선물합니다.
+        </p>
+      </div>
+      <div class="master-card">
+        <span class="master-badge" data-i18n="masterBadge">대한민국 명장 제367호 · 경기도 무형문화재 제41호 사기장</span>
+        <h3 data-i18n="masterName">서광수 명장 협업 사운드 아카이브</h3>
+        <p data-i18n="masterDesc">
+          전통 발물레와 1,300도 장작가마(망댕이 가마)의 원초적인 소리를 현장에서 직접 채집했습니다. 기준에 미치지 못하는 기물은 미련 없이 깨뜨리는 장인정신을 통해 '실수해도 괜찮다, 털어내고 다시 시작하자'는 내러티브를 전합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Sectors Section -->
+  <section id="sectors">
+    <div class="section-header">
+      <span class="section-label" data-i18n="sectorsLabel">EXHIBITION SECTORS</span>
+      <h2 data-i18n="sectorsTitle">소리로 걷는 네 개의 여정</h2>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div>
+          <span class="sector-num">SECTOR 01</span>
+          <h3 data-i18n="s1Title">흙과 손의 호흡</h3>
+          <p data-i18n="s1Desc">전통 발물레가 돌아가는 묵직한 리듬, 태토와 장인의 손끝이 맞닿는 마찰음, 굽을 깎아내는 정교한 소리의 공간.</p>
+        </div>
+        <span class="sound-tag" data-i18n="s1Tag">발물레 · 물소리 · 굽깎기 ASMR</span>
+      </div>
+
+      <div class="sector-card">
+        <div>
+          <span class="sector-num">SECTOR 02</span>
+          <h3 data-i18n="s2Title">빛을 입히는 결</h3>
+          <p data-i18n="s2Desc">덤벙 시유의 청량한 물결 소리, 유약을 붓는 맑은 흐름, 세필로 문양을 그려 넣는 섬세한 붓질의 청각화.</p>
+        </div>
+        <span class="sound-tag" data-i18n="s2Tag">덤벙 시유 · 유약 · 세필 마찰음</span>
+      </div>
+
+      <div class="sector-card">
+        <div>
+          <span class="sector-num">SECTOR 03</span>
+          <h3 data-i18n="s3Title">1,300도의 인내</h3>
+          <p data-i18n="s3Desc">서광수 명장의 전통 망댕이 가마 속 소나무 장작이 타들어 가는 강렬하고 규칙적인 불꽃의 울림.</p>
+        </div>
+        <span class="sound-tag" data-i18n="s3Tag">망댕이 가마 · 장작 연소음</span>
+      </div>
+
+      <div class="sector-card">
+        <div>
+          <span class="sector-num">SECTOR 04</span>
+          <h3 data-i18n="s4Title">식어가는 시간의 여백</h3>
+          <p data-i18n="s4Desc">수면 위를 유영하는 백자의 청명한 부딪힘, 자욱한 안개와 천장에 일렁이는 물결 그림자 속 깊은 명상.</p>
+        </div>
+        <span class="sound-tag" data-i18n="s4Tag">백자 풍경음 · 수면 파동 · 해화당 무드</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="booking">
+    <div class="section-header">
+      <span class="section-label" data-i18n="bookingLabel">RESERVATION</span>
+      <h2 data-i18n="bookingTitle">회차별 사전 관람 예약</h2>
+    </div>
+
+    <div class="booking-wrapper">
+      <form id="bookingForm">
+        <!-- Date Selection (7 days) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="labelDate">1. 관람 일자 선택 (7일간 특별 운영)</label>
+          <div class="date-grid" id="dateGrid"></div>
+        </div>
+
+        <!-- Time Selection (10:00 ~ 20:00, 1hr interval) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="labelTime">2. 입장 회차 선택 (1시간 간격 운영)</label>
+          <div class="time-grid" id="timeGrid"></div>
+        </div>
+
+        <!-- Visitor Info -->
+        <div class="form-group input-row">
+          <div>
+            <label class="form-label" data-i18n="labelName">3. 예약자 성함</label>
+            <input type="text" id="visitorName" required placeholder="홍길동" />
+          </div>
+          <div>
+            <label class="form-label" data-i18n="labelGuests">4. 관람 인원 (최대 4인)</label>
+            <select id="visitorCount" onchange="updateSummary()">
+              <option value="1">1명 (1 Person)</option>
+              <option value="2">2명 (2 People)</option>
+              <option value="3">3명 (3 People)</option>
+              <option value="4">4명 (4 People)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="labelContact">5. 연락처 또는 이메일 (모바일 티켓 발송용)</label>
+          <input type="text" id="visitorContact" required placeholder="example@email.com / 010-0000-0000" />
+        </div>
+      </form>
+
+      <!-- Summary Panel -->
+      <div class="summary-panel">
+        <div>
+          <h3 data-i18n="summaryTitle">예매 정보 확인</h3>
+          <div class="summary-item">
+            <span data-i18n="sumExLabel">전시명</span>
+            <span data-i18n="brand">소리의 여백</span>
+          </div>
+          <div class="summary-item">
+            <span data-i18n="sumDateLabel">선택 일자</span>
+            <span id="sumDate">-</span>
+          </div>
+          <div class="summary-item">
+            <span data-i18n="sumTimeLabel">입장 시간</span>
+            <span id="sumTime">-</span>
+          </div>
+          <div class="summary-item">
+            <span data-i18n="sumCountLabel">관람 인원</span>
+            <span id="sumCount">1명</span>
+          </div>
+          <div class="summary-item">
+            <span data-i18n="sumFeeLabel">관람료</span>
+            <span data-i18n="sumFeeVal">무료 (사전 예약제)</span>
+          </div>
+          <div class="notice-box" data-i18n="noticeText">
+            * 온전한 청각 몰입과 공간 정숙 유지를 위해 매시 정각 소수 인원만 입장합니다. 원활한 관람을 위해 시작 10분 전까지 도착해 주세요.
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="submitBooking()" data-i18n="confirmBtn">
+          예매 확정하기
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <span class="hero-tag" data-i18n="modalTag">RESERVATION CONFIRMED</span>
+      <h3 class="serif" style="font-size:1.5rem; margin-bottom:0.6rem;" data-i18n="modalTitle">사전 예매가 완료되었습니다</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="modalDesc">
+        전시장 입구에서 아래 예약 번호를 제시해 주세요.
+      </p>
+      <div class="ticket-code" id="ticketNumber">CERAMIC-2026-0000</div>
+      <p id="modalDetail" style="font-size:0.88rem; margin-bottom:1.5rem; color:var(--text-main);"></p>
+      <button class="btn-primary" onclick="closeModal()" data-i18n="modalClose">확인</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p data-i18n="footerText">도예 기반 공감각 문화콘텐츠 전시 | 협업: 서광수 명장 (경기도 무형문화재 제41호 사기장)</p>
+    <p style="margin-top:0.4rem; font-size:0.78rem;">Operating Hours: 10:00 – 20:00 (Hourly Entry) | Multilingual Support: KO · EN · JP · CN</p>
+  </footer>
+
+  <script>
+    // 4개국어 다국어 사전 (KO, EN, JP, CN)
+    const i18n = {
+      ko: {
+        brand: "소리의 여백",
+        navConcept: "전시 철학",
+        navSectors: "4개의 공간",
+        navBooking: "사전 예매",
+        heroTag: "SENSORY CERAMIC SOUND EXHIBITION",
+        heroTitle: "불이 꺼진 뒤, 비로소 단단해지는 시간",
+        heroDesc: "1,300도의 가마 열기와 발물레의 숨결, 그리고 수면 위 백자가 건네는 청명한 위로.<br>과열된 일상을 잠시 멈추고 감각을 정화하는 7일간의 뉴로웰니스 사운드 전시.",
+        heroCta: "관람 회차 예매하기",
+        conceptLabel: "PHILOSOPHY & HERITAGE",
+        conceptTitle: "식어가는 과정이 완성하는 도자기, 그리고 휴식",
+        conceptP1: "흙은 뜨거운 불길을 견디는 것만으로 도자기가 되지 않습니다. 가마의 불이 꺼지고 천천히 식어가는 '냉각의 시간'을 거쳐야만 비로소 단단한 기물로 완성됩니다.",
+        conceptP2: "쉴 틈 없이 달려야만 가치 있다고 믿는 사회 속에서, 본 전시는 시각 중심의 감상을 넘어 도자기가 탄생하는 소리와 물의 파동을 통해 당신의 신경계에 온전한 '식어가는 여백'을 선물합니다.",
+        masterBadge: "대한민국 명장 제367호 · 경기도 무형문화재 제41호 사기장",
+        masterName: "서광수 명장 협업 사운드 아카이브",
+        masterDesc: "전통 발물레와 1,300도 장작가마(망댕이 가마)의 원초적인 소리를 현장에서 직접 채집했습니다. 기준에 미치지 못하는 기물은 미련 없이 깨뜨리는 장인정신을 통해 '실수해도 괜찮다, 털어내고 다시 시작하자'는 내러티브를 전합니다.",
+        sectorsLabel: "EXHIBITION SECTORS",
+        sectorsTitle: "소리로 걷는 네 개의 여정",
+        s1Title: "흙과 손의 호흡",
+        s1Desc: "전통 발물레가 돌아가는 묵직한 리듬, 태토와 장인의 손끝이 맞닿는 마찰음, 굽을 깎아내는 정교한 소리의 공간.",
+        s1Tag: "발물레 · 물소리 · 굽깎기 ASMR",
+        s2Title: "빛을 입히는 결",
+        s2Desc: "덤벙 시유의 청량한 물결 소리, 유약을 붓는 맑은 흐름, 세필로 문양을 그려 넣는 섬세한 붓질의 청각화.",
+        s2Tag: "덤벙 시유 · 유약 · 세필 마찰음",
+        s3Title: "1,300도의 인내",
+        s3Desc: "서광수 명장의 전통 망댕이 가마 속 소나무 장작이 타들어 가는 강렬하고 규칙적인 불꽃의 울림.",
+        s3Tag: "망댕이 가마 · 장작 연소음",
+        s4Title: "식어가는 시간의 여백",
+        s4Desc: "수면 위를 유영하는 백자의 청명한 부딪힘, 자욱한 안개와 천장에 일렁이는 물결 그림자 속 깊은 명상.",
+        s4Tag: "백자 풍경음 · 수면 파동",
+        bookingLabel: "RESERVATION",
+        bookingTitle: "회차별 사전 관람 예약",
+        labelDate: "1. 관람 일자 선택 (7일간 특별 운영)",
+        labelTime: "2. 입장 회차 선택 (1시간 간격 운영)",
+        labelName: "3. 예약자 성함",
+        labelGuests: "4. 관람 인원 (최대 4인)",
+        labelContact: "5. 연락처 또는 이메일 (모바일 티켓 발송용)",
+        summaryTitle: "예매 정보 확인",
+        sumExLabel: "전시명",
+        sumDateLabel: "선택 일자",
+        sumTimeLabel: "입장 시간",
+        sumCountLabel: "관람 인원",
+        sumFeeLabel: "관람료",
+        sumFeeVal: "무료 (사전 예약제)",
+        noticeText: "* 온전한 청각 몰입과 공간 정숙 유지를 위해 매시 정각 소수 인원만 입장합니다. 원활한 관람을 위해 시작 10분 전까지 도착해 주세요.",
+        confirmBtn: "예매 확정하기",
+        modalTag: "RESERVATION CONFIRMED",
+        modalTitle: "사전 예매가 완료되었습니다",
+        modalDesc: "전시장 입구에서 아래 예약 번호를 제시해 주세요.",
+        modalClose: "확인",
+        footerText: "도예 기반 공감각 문화콘텐츠 전시 | 협업: 서광수 명장 (경기도 무형문화재 제41호 사기장)",
+        alertFill: "예약자 성함과 연락처를 입력해 주세요."
+      },
+      en: {
+        brand: "Space of Sound",
+        navConcept: "Philosophy",
+        navSectors: "4 Sectors",
+        navBooking: "Reservation",
+        heroTag: "SENSORY CERAMIC SOUND EXHIBITION",
+        heroTitle: "Hardened Only After the Fire Dies Down",
+        heroDesc: "The breath of a traditional kick-wheel, 1,300°C wood kiln flames, and clear chimes of floating white porcelain.<br>A 7-day neuro-wellness sound exhibition to pause your overheated routine.",
+        heroCta: "Book Your Session",
+        conceptLabel: "PHILOSOPHY & HERITAGE",
+        conceptTitle: "Completed Through Cooling: Ceramics & Rest",
+        conceptP1: "Clay does not become porcelain by heat alone. Only after the kiln fire extinguishes and slowly cools down does it gain true strength and resonance.",
+        conceptP2: "In an era obsessed with nonstop hustle, this exhibition offers your nervous system a quiet space to cool down through authentic ceramic soundscapes and water ripples.",
+        masterBadge: "Korean Master Craftsman No. 367 · Intangible Cultural Heritage No. 41",
+        masterName: "Sound Archive with Master Seo Kwang-soo",
+        masterDesc: "Recorded on-site using traditional kick-wheels and a 1,300°C Mangdaengi wood kiln. Inspired by the master's spirit of breaking imperfect pieces without hesitation—reminding us that it is okay to let go and begin again.",
+        sectorsLabel: "EXHIBITION SECTORS",
+        sectorsTitle: "Four Journeys Through Sound",
+        s1Title: "Breath of Clay & Hands",
+        s1Desc: "The rhythmic thud of the traditional kick-wheel, friction of wet clay on hands, and delicate foot-trimming sounds.",
+        s1Tag: "Kick-Wheel · Water · Trimming ASMR",
+        s2Title: "Texture of Glaze",
+        s2Desc: "Refreshing splashes of dipping glaze, pouring streams, and fine brushwork whispers on raw porcelain.",
+        s2Tag: "Dipping Glaze · Pouring · Brushwork",
+        s3Title: "Patience at 1,300°C",
+        s3Desc: "The intense yet steady crackle of pinewood burning inside Master Seo's traditional Mangdaengi kiln.",
+        s3Tag: "Mangdaengi Kiln · Fire Crackle",
+        s4Title: "Margin of Cooling Time",
+        s4Desc: "White porcelain floating on dark water, soft mist, and ceiling ripple projections for deep meditation.",
+        s4Tag: "Porcelain Chimes · Water Ripples",
+        bookingLabel: "RESERVATION",
+        bookingTitle: "Timed-Entry Reservation",
+        labelDate: "1. Select Date (7-Day Exhibition)",
+        labelTime: "2. Select Time Slot (Hourly Entry)",
+        labelName: "3. Visitor Name",
+        labelGuests: "4. Number of Guests (Max 4)",
+        labelContact: "5. Phone or Email (For Mobile Ticket)",
+        summaryTitle: "Booking Summary",
+        sumExLabel: "Exhibition",
+        sumDateLabel: "Date",
+        sumTimeLabel: "Entry Time",
+        sumCountLabel: "Guests",
+        sumFeeLabel: "Admission",
+        sumFeeVal: "Free (Reservation Required)",
+        noticeText: "* Entry is strictly limited per hour to preserve acoustic immersion. Please arrive 10 minutes prior to your session.",
+        confirmBtn: "Confirm Reservation",
+        modalTag: "RESERVATION CONFIRMED",
+        modalTitle: "Your Booking is Confirmed",
+        modalDesc: "Please present this reservation code at the entrance.",
+        modalClose: "Done",
+        footerText: "Ceramic-Based Sensory Exhibition | In Collaboration with Master Seo Kwang-soo",
+        alertFill: "Please enter your name and contact details."
+      },
+      ja: {
+        brand: "音の余白",
+        navConcept: "展示哲学",
+        navSectors: "4つの空間",
+        navBooking: "事前予約",
+        heroTag: "SENSORY CERAMIC SOUND EXHIBITION",
+        heroTitle: "火が消えた後、はじめて強くなる時間",
+        heroDesc: "1,300度の薪窯の熱気と蹴ろくろの息遣い、そして水面に浮かぶ白磁が奏でる清らかな癒やし。<br>過熱した日常を止め、感覚を浄化する7日間のニューロウェルネス・サウンド展示。",
+        heroCta: "観覧日時を予約する",
+        conceptLabel: "PHILOSOPHY & HERITAGE",
+        conceptTitle: "冷めていく過程が完成させる陶磁器、そして休息",
+        conceptP1: "土は熱い炎に耐えるだけでは陶磁器になりません。窯の火が消え、ゆっくりと冷めていく「冷却の時間」を経てこそ、真の器へと完成します。",
+        conceptP2: "走り続けることばかりが求められる現代社会の中で、陶磁器が生まれる音と水の波紋を通じ、あなたの神経に穏やかな「余白」を届けます。",
+        masterBadge: "大韓民国名匠 第367号 · 京畿道無形文化財 第41号 沙器匠",
+        masterName: "ソ・グァンス名匠 コラボ・サウンドアーカイブ",
+        masterDesc: "伝統の蹴ろくろと1,300度の薪窯（マンデンイ窯）の原初的な音を現地で収録。納得のいかない作品は迷わず割る職人精神を通じ、「失敗しても大丈夫、手放してまた始めよう」というメッセージを伝えます。",
+        sectorsLabel: "EXHIBITION SECTORS",
+        sectorsTitle: "音で歩く4つの旅路",
+        s1Title: "土と手の呼吸",
+        s1Desc: "伝統の蹴ろくろが回る重厚なリズム、土と職人の指先が触れ合う摩擦音、高台を削る繊細な音の空間。",
+        s1Tag: "蹴ろくろ · 水音 · 削りASMR",
+        s2Title: "光を纏う軌跡",
+        s2Desc: "ズブ掛け施釉の清涼な水音、釉薬を注ぐ澄んだ流れ、細筆で文様を描く繊細な筆致の聴覚化。",
+        s2Tag: "施釉 · 釉薬 · 細筆の音",
+        s3Title: "1,300度の忍耐",
+        s3Desc: "ソ・グァンス名匠の伝統マンデンイ窯で松薪が燃え盛る、力強く規則的な炎の響き。",
+        s3Tag: "マンデンイ窯 · 薪の燃焼音",
+        s4Title: "冷めていく時間の余白",
+        s4Desc: "水面に浮かぶ白磁の清らかな音色、霧と天井に揺らめく水面の波紋の中で味わう深い瞑想空間。",
+        s4Tag: "白磁の音色 · 水面の波紋",
+        bookingLabel: "RESERVATION",
+        bookingTitle: "時間指定・事前観覧予約",
+        labelDate: "1. 観覧日の選択（7日間限定開催）",
+        labelTime: "2. 入場時間の選択（1時間間隔）",
+        labelName: "3. お名前",
+        labelGuests: "4. ご観覧人数（最大4名）",
+        labelContact: "5. 連絡先またはメールアドレス",
+        summaryTitle: "予約内容の確認",
+        sumExLabel: "展示名",
+        sumDateLabel: "選択日",
+        sumTimeLabel: "入場時間",
+        sumCountLabel: "人数",
+        sumFeeLabel: "観覧料",
+        sumFeeVal: "無料（事前予約制）",
+        noticeText: "* 静寂と音響没入を保つため、毎時定刻に少人数のみご入場いただけます。開始10分前までにお越しください。",
+        confirmBtn: "予約を確定する",
+        modalTag: "RESERVATION CONFIRMED",
+        modalTitle: "事前予約が完了しました",
+        modalDesc: "会場入口にて下記の予約番号をご提示ください。",
+        modalClose: "閉じる",
+        footerText: "陶芸基盤・共感覚文化コンテンツ展示 | 協力：ソ・グァンス名匠",
+        alertFill: "お名前と連絡先を入力してください。"
+      },
+      zh: {
+        brand: "声音的留白",
+        navConcept: "展览理念",
+        navSectors: "四大展区",
+        navBooking: "预约观展",
+        heroTag: "SENSORY CERAMIC SOUND EXHIBITION",
+        heroTitle: "熄火之后，方显坚韧的时光",
+        heroDesc: "1,300度柴窑的热浪、传统脚踢辘轳的呼吸，以及水面白瓷传来的清脆慰藉。<br>为期7天的神经疗愈声音艺术展，让过热的日常暂歇，净化感官。",
+        heroCta: "立即预约场次",
+        conceptLabel: "PHILOSOPHY & HERITAGE",
+        conceptTitle: "在冷却中圆满的陶瓷，与现代人的休憩",
+        conceptP1: "泥土并非仅靠承受烈火就能成为陶瓷。唯有在窑火熄灭后经历缓慢降温的“冷却时光”，才能蜕变为温润而坚固的器物。",
+        conceptP2: "在倡导时刻奔跑的时代，本展超越视觉观赏，通过制陶之声与水波光影，为您的神经系统献上一份从容“降温的留白”。",
+        masterBadge: "大韩民国名匠 第367号 · 京畿道非物质文化遗产 第41号 沙器匠",
+        masterName: "徐光洙名匠 联合声音档案",
+        masterDesc: "实地采集传统脚踢辘轳与1,300度传统柴窑（Mangdaengi窑）的原生之音。借由名匠对不满意作品毫不犹豫击碎的匠人精神，传递“允许失误、放下重来”的治愈叙事。",
+        sectorsLabel: "EXHIBITION SECTORS",
+        sectorsTitle: "循声漫步的四重旅程",
+        s1Title: "泥与手的呼吸",
+        s1Desc: "传统脚踢辘轳转动的沉稳律动、陶土与匠人指尖摩挲的声响，以及修坯刀轻削的细腻之音。",
+        s1Tag: "脚踢辘轳 · 水声 · 修坯ASMR",
+        s2Title: "披光的纹理",
+        s2Desc: "浸釉时的清脆水花、倾倒釉料的澄澈水流，以及细笔勾勒纹样时的微弱笔触声。",
+        s2Tag: "浸釉 · 浇釉 · 细笔摩擦声",
+        s3Title: "1,300度的忍耐",
+        s3Desc: "徐光洙名匠传统柴窑内松木燃烧时迸发出的炽热而富有韵律的火焰共鸣。",
+        s3Tag: "传统柴窑 · 柴火燃烧声",
+        s4Title: "冷却时光的留白",
+        s4Desc: "白瓷漂浮于水面发出的清亮碰撞声，薄雾氤氲与天花板水波投影交织的深度冥想空间。",
+        s4Tag: "白瓷清音 · 水面波纹",
+        bookingLabel: "RESERVATION",
+        bookingTitle: "分时段预约观展",
+        labelDate: "1. 选择观展日期（为期7天特别展）",
+        labelTime: "2. 选择入场时段（每小时一场）",
+        labelName: "3. 预约人姓名",
+        labelGuests: "4. 观展人数（最多4人）",
+        labelContact: "5. 联系电话或电子邮箱",
+        summaryTitle: "预约信息确认",
+        sumExLabel: "展览名称",
+        sumDateLabel: "观展日期",
+        sumTimeLabel: "入场时间",
+        sumCountLabel: "观展人数",
+        sumFeeLabel: "门票费用",
+        sumFeeVal: "免费（需提前预约）",
+        noticeText: "* 为保障沉浸式听觉体验，每整点仅限少量观众入场。请于开场前10分钟抵达展厅。",
+        confirmBtn: "确认预约",
+        modalTag: "RESERVATION CONFIRMED",
+        modalTitle: "预约已成功确认",
+        modalDesc: "请在展厅入口处出示以下预约编号。",
+        modalClose: "确定",
+        footerText: "陶瓷共感文化艺术展 | 特别合作：徐光洙名匠（京畿道非物质文化遗产）",
+        alertFill: "请输入您的姓名和联系方式。"
+      }
+    };
+
+    let currentLang = 'ko';
+    let selectedDate = '';
+    let selectedTime = '10:00';
+
+    // 전시 일정 7일 생성 (현재 날짜 기준 다음 달 1일부터 7일간 예시 세팅)
+    const dates = [
+      { day: 'DAY 1', date: '12.07 (월)' },
+      { day: 'DAY 2', date: '12.08 (화)' },
+      { day: 'DAY 3', date: '12.09 (수)' },
+      { day: 'DAY 4', date: '12.10 (목)' },
+      { day: 'DAY 5', date: '12.11 (금)' },
+      { day: 'DAY 6', date: '12.12 (토)' },
+      { day: 'DAY 7', date: '12.13 (일)' }
+    ];
+
+    // 운영 시간 10:00 ~ 20:00 (1시간 간격, 마지막 입장 19:00 또는 20:00까지 1시간 단위 회차)
+    const times = [
+      '10:00', '11:00', '12:00', '13:00', '14:00',
+      '15:00', '16:00', '17:00', '18:00', '19:00'
+    ];
+
+    function initBookingOptions() {
+      const dateGrid = document.getElementById('dateGrid');
+      dates.forEach((d, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'date-btn' + (idx === 0 ? ' selected' : '');
+        btn.innerHTML = `<span>${d.day}</span>${d.date}`;
+        btn.onclick = () => {
+          document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedDate = d.date;
+          updateSummary();
+        };
+        dateGrid.appendChild(btn);
+      });
+      selectedDate = dates[0].date;
+
+      const timeGrid = document.getElementById('timeGrid');
+      times.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'time-btn' + (idx === 0 ? ' selected' : '');
+        btn.textContent = t;
+        btn.onclick = () => {
+          document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedTime = t;
+          updateSummary();
+        };
+        timeGrid.appendChild(btn);
+      });
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      document.getElementById('sumDate').textContent = selectedDate;
+      document.getElementById('sumTime').textContent = selectedTime;
+      const count = document.getElementById('visitorCount').value;
+      const unitMap = { ko: '명', en: ' Guest(s)', ja: '名', zh: '人' };
+      document.getElementById('sumCount').textContent = count + unitMap[currentLang];
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === (lang === 'ja' ? 'jp' : lang === 'zh' ? 'cn' : lang));
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+      updateSummary();
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('visitorName').value.trim();
+      const contact = document.getElementById('visitorContact').value.trim();
+      const count = document.getElementById('visitorCount').value;
+
+      if (!name || !contact) {
+        alert(i18n[currentLang].alertFill);
+        return;
+      }
+
+      const randomCode = 'CERAMIC-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('ticketNumber').textContent = randomCode;
+      document.getElementById('modalDetail').textContent = `${name} | ${selectedDate} ${selectedTime} (${count})`;
+      document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    initBookingOptions();
+  </script>
+</body>
+</html>
